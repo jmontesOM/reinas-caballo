@@ -1,3 +1,5 @@
+NOTAS DESARROLLO
+
 Empiezo planteando el ejercicio como un problema de las N reinas para un N conocido: N=8
 
 Partimos de que en cada columna solo puede haber una reina (una figura cuando lo extendamos a reinasCaballo).
