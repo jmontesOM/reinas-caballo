@@ -1,0 +1,54 @@
+Empiezo planteando el ejercicio como un problema de las N reinas para un N conocido: N=8
+
+Partimos de que en cada columna solo puede haber una reina (una figura cuando lo extendamos a reinasCaballo).
+
+Para almacenar la solución, voy a usar un array de 8 elementos. En esa representación, el índice del array va a ser la columna y el valor la fila. Frente a otras implementaciones como ArrayList tiene ciertas ventajas porque:
+
+ -- El tamaño es fijo y conocido: tablero de 8 columnas. En un ArrayList la ventaja es hacer crecer y encoger la lista
+ -- El índice tiene significado: Siempre accedo por columna, con algo como "Fila de la columna 3" y se pueden sobrescribir posiciones. Con una lista primero tendría que comprobar que la posición existe antes de usarla
+ -- Eficiencia: las colecciones en Java no guardan int, sino objetos Integer, es decir, ocupa más espacio en memoria y cada acceso cuesta más trabajo porque tenemos que volver a transformar el objeto en int. En el esquema de vuelta atrás vamos a tener muchísimos accesos al array.
+
+ El caballo: voy a guardar su posición en un registro (fila/columna), y marco su columna en el array con un -1, que todas las comprobaciones, la salida y el tablero se tienen que saltar.
+
+ Formato de salida: El caballo primero y después las reinas ordenadas por columna, separadas por espacios (ej.: 1d 3a 6b 8c 5e 7f 2g 4h). Basta con una única solución.
+
+ Las trazas y los errores van a la terminal; en el fichero de salida solo va el resultado --> PENDIENTE DESARROLLAR ESTE PUNTO
+
+ ¿Qué descarta el caballo además de su columna? --> PENDIENTE DESARROLLAR
+
+Como estructura de datos para almacenar todas las opciones que todavía no se han valorado, voy a usar una pila.
+
+ -- Es equivalente a la solución recursiva que se plantea en el libro, donde la recursión es una pila de llamadas implícita
+ -- En la pila se van guardando las opciones pendientes de explorar y podemos realizar un recorrido en profundidad. Si queremos ofrecer todas las soluciones, terminaremos cuando se vacíe la pila. Si solo queremos una (nuestro caso), paramos al encontrar la primera
+ -- Cada elemento guarda columna y fila, en un registro (misma estructura que vamos a usar para almacenar el caballo). La columna dice a qué nivel pertenece, y así, al desapilar, sé qué parte del array tengo que descartar
+ -- PENDIENTE --> Pseudocódigo: mostrar dónde está cada elemento del esquema en el código.
+ -- PENDIENTE --> Confirmar en el foro que la versión iterativa con pila se acepta como correspondiente al pseudocódigo del libro.
+ 
+ PARA ARRANCAR CON EL PROBLEMA DE LAS 8 Reinas
+ -- Un bucle que recorra las columnas en orden no nos sirv, porque no puede volver atrás. El bucle recorrre la pila mientras no esté vacía y no se haya encontrado una solucion
+ -- Antes del bucle la pila se llena con las filas de la primera columna
+ -- En cada vuelta desapilo un registro y su columna es k
+ -- Solo apilo las filas de k+1 cuando la reina de k es válida
+ -- Completable compara la nueva reina solo con las columnas anteriores a K
+ -- Si lo que desapilo es de una columna anterior a la rellenada, se da la vuelta atrás, y se sobreescribe esa posicion del vector
+ 
+ PARA COLOCAR EL CABALLO:
+ 1. En la columna del caballo no puede ir ninguna reina, está marcada en el array con un -1. Es decir, esa columna no es un nivel de árbol que tenga que explorar. Así que hay que saltarla en todos los sitios donde se recorren o apilan columnas.
+ -- Al llenar la pila por primera vez, comprobar que el caballo no esté en la primera columna
+ -- Al apilar la columna k+1 dentro del while, si k+1 es la columna del caballo tendremos que apilar k+2
+ -- En la condicion de solucion completa, hay que saber de antemano si el caballo esta en la última columna. La condicion pasaria a ser K==N-2
+ -- En el bucle de completable, hay que saltar la columna marcada con -1
+ 
+ 2. Comprobar que la nueva reina no comparte fila ni diagonal con el caballo:
+ -- La reina candidata no puede compartir fila ni diagonal con el caballo (la columna ya la cubre el punto 1)
+ -- Se comprueba en completable una sola vez, antes o después del bucle (no depende de i, y el caballo puede estar a la derecha de k, donde el bucle no llega)
+ -- completable recibe el registro del caballo, que tiene fila y columna (para la diagonal hacen falta las dos)
+ 
+ 3. Salto en L: El caballo puede saltar a un máximo de 4 posiciones y un minimo de 2
+ -- No hace falta guardar las casillas atacadas: se detecta con una condición en completable, una sola vez y fuera del bucle (como la fila y la diagonal del caballo)
+ -- Hay salto en L si el par (|dif. filas|, |dif. columnas|) entre reina y caballo es (1,2) o (2,1). Tanto 1*2 como 2*1 es igual a 2. No hay otro par posible que de ese resultado
+ 
+ 
+ 
+ 
+ 
