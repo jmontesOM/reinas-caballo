@@ -51,6 +51,22 @@ Como estructura de datos para almacenar todas las opciones que todavía no se ha
  -- Hay salto en L si el par (|dif. filas|, |dif. columnas|) entre reina y caballo es (1,2) o (2,1). Tanto 1*2 como 2*1 es igual a 2. No hay otro par posible que de ese resultado
  
  
+ MODULARIZACIÓN: Separamos 3 cosas:
+ 1. Tablero: Atributos solucion y caballo, contará con el método completable y el de colocar reinas
+ 2. VueltaAtras: donde está la logica de la pila y las llamadas a las opciones pendientes. Tendremos como atributo una instancia de Tablero.
+ 3. Salida: nos va a decir como se muestra la solucion. Solo necesita saber el resultado, no como se emcomtró. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  
  
  
