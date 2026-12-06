@@ -1,3 +1,5 @@
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class Salida {
 
@@ -28,8 +30,14 @@ public class Salida {
 	}
 	
 	private void enviar(String texto) {
-		if(salidaFichero.contains(null)) {
+		if(salidaFichero == null) {
 			System.out.println(texto);
+		}else {
+			try (FileWriter fichero = new FileWriter(salidaFichero)) {				
+				fichero.append(texto);
+			} catch (IOException io){
+				System.err.println("Error " + io.getMessage());
+			}
 		}
 	}
 }
