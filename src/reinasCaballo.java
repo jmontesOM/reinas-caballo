@@ -19,6 +19,9 @@ public class reinasCaballo {
 			System.out.println("No hay solucion");
 		}
 		
+		Salida salida = new Salida(true, "test", reinasC.getSolucion(), caballo);
+		salida.escribir();
+		
 		/* 
 		for (int i=0; i<solucion.length; i++) {
 			System.out.print(solucion[i] + " ");
