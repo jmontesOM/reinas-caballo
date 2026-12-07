@@ -16,6 +16,7 @@ public class Salida {
 		this.caballo = caballo;
 	}
 	
+	//Método para presentar la solución como texto ordenada. Primero el caballo y luego las reinas, siguiendo el orden de las columnas
 	private String textoLista() {
 		String solucionTexto = caballo.aTexto();
 		for(int i=0; i<Tablero.N; i++) {
@@ -29,15 +30,27 @@ public class Salida {
 	
 	}
 	
+	//Metodo para enviar la solución ya ordenada a consola o a fichero
 	private void enviar(String texto) {
+		// Si llega sin argumento para escribir en fichero, lo mandamos directamente a consola
 		if(salidaFichero == null) {
 			System.out.println(texto);
+		//Escribimos la solución en el fichero que llega como argumento (salidaFichero)
 		}else {
 			try (FileWriter fichero = new FileWriter(salidaFichero)) {				
 				fichero.append(texto);
 			} catch (IOException io){
 				System.err.println("Error " + io.getMessage());
 			}
+		}
+	}
+	
+	//Método para presentar la solucion como tablero.
+	private String textoTablero() {
+		String solucionTexto;
+		
+		for(int col=0; col<Tablero.N; col++) {
+			
 		}
 	}
 }
