@@ -25,6 +25,7 @@ public class Salida {
 				solucionTexto += " " + r.aTexto();
 			}
 		}
+		solucionTexto += "\n";
 		
 		return solucionTexto;
 	
@@ -77,7 +78,7 @@ public class Salida {
 			try (FileWriter fichero = new FileWriter(salidaFichero)) {				
 				fichero.append(texto);
 			} catch (IOException io){
-				System.err.println("Error " + io.getMessage());
+				System.err.println("Error: " + io.getMessage());
 			}
 		}
 	}
