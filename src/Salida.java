@@ -30,6 +30,43 @@ public class Salida {
 	
 	}
 	
+	//Método para presentar la solucion como tablero.
+	private String textoTablero() {
+		StringBuilder sb = new StringBuilder();
+		sb.append("\n");
+		sb.append("  ---------------------------------");
+		sb.append("\n");
+		for(int fila=Tablero.N; fila>0; fila--) {
+			sb.append(fila+ " |");
+			for(int col=0; col<Tablero.N; col++) {
+				//Comprobamos si es columna de caballo
+				if(solucion[col] == Tablero.CABALLO) {
+					//Si es columna de caballo preguntamos por la fila
+					if(caballo.getFila() == fila) {
+						sb.append(" C |");
+					//Si no es fila de caballo, pero si columna, sabemos que tiene que ir vacía
+					}else {
+						sb.append("   |");
+					}
+				//Si no es columna de caballo, comprobamos si tiene reina
+				}else {
+					if(solucion[col] == fila) {
+						sb.append(" R |");
+					}else {
+						sb.append("   |");
+					}
+				}
+			}
+			sb.append("\n");
+			sb.append("  ---------------------------------");
+			sb.append("\n");
+			
+		}
+		sb.append("    a   b   c   d   e   f   g   h ");
+		sb.append("\n");
+		return sb.toString();
+	}
+	
 	//Metodo para enviar la solución ya ordenada a consola o a fichero
 	private void enviar(String texto) {
 		// Si llega sin argumento para escribir en fichero, lo mandamos directamente a consola
@@ -45,12 +82,14 @@ public class Salida {
 		}
 	}
 	
-	//Método para presentar la solucion como tablero.
-	private String textoTablero() {
-		String solucionTexto;
-		
-		for(int col=0; col<Tablero.N; col++) {
-			
+	//Metodo que primero decide si hay, o no, salida gráfica. Y después lo manda a fichero o a consola.
+	public void escribir() {
+		if(salidaGrafica) {
+			enviar(textoTablero());
+		}else {
+			enviar(textoLista());
 		}
+		
 	}
+
 }
