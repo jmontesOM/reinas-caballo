@@ -107,24 +107,6 @@ public class reinasCaballo {
 			System.err.println("Error: El problema no tiene solución");
 			return;
 		}
-		
-		/*
-		
-		//Instancia VueltaAtras
-		VueltaAtras reinasC = new VueltaAtras(caballo);
-		int[] s = new int[8];
-		if(reinasC.resolverProblema()) {
-			 s = reinasC.getSolucion();
-			for (int i=0; i<s.length; i++) {
-				System.out.print(s[i] + " ");
-			}
-		}else {
-			System.out.println("No hay solucion");
-		}
-		
-		Salida salida = new Salida(true, "test", reinasC.getSolucion(), caballo);
-		salida.escribir();
-		*/
 	
 	}
 	
