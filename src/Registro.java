@@ -9,14 +9,14 @@ public class Registro implements RegistroIF {
 		this.columna = columna;
 	}
 	
-	//Para leer la posicion del caballo desde texto 
+	//Para leer la posición del caballo desde texto 
 	public static Registro desdeTexto(String pos) {
 		int fila = pos.charAt(0) - '0';
 		int columna = pos.charAt(1) - 'a';
 		return new Registro(fila, columna);
 	}
 	
-	//Comprobar si el texto recibido es una posicion válida para el caballo
+	//Comprobar si el texto recibido es una posición válida para el caballo
 	public static boolean esPosicionValida(String pos) {
 		//La longitud de la cadena tiene que ser 2
 		if(pos.length() != 2) {
@@ -28,7 +28,7 @@ public class Registro implements RegistroIF {
 			return false;
 		}
 		
-		//El segundo caracter tiene que star entre A y H
+		//El segundo caracter tiene que star entre a y h
 		if(pos.charAt(1) < 'a' || pos.charAt(1) > 'h') {
 			return false;
 		}
