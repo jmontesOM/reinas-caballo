@@ -2,7 +2,9 @@ import java.util.Stack;
 
 public class VueltaAtras {
 	
+	//Instancia de Tablero
 	private final Tablero tablero;
+	//Indica si se muestran las trazas (-t)
 	private final boolean traza;
 	
 	public VueltaAtras(RegistroIF caballo, boolean traza) {
@@ -10,6 +12,7 @@ public class VueltaAtras {
 		this.traza = traza;
 	}
 	
+	//Inicia la pila con los elementos de la primera columna y ejecuta el bucle que la va reccorriendo hasta que se vacía o se llega a una solución
 	public boolean resolverProblema() {
 	
 		int colCaballo = tablero.getCaballo().getColumna();
@@ -24,13 +27,13 @@ public class VueltaAtras {
 		}
 		trazar("Empezamos apilando todos los elementos de la columna " + (char)('a'+primeraColumna) + "\n");
 		
-		//Voy a usar esta variable para saber cuando aparece una vuelta atrás
+		//Se usa para detectar cuando hay una vuelta atrás
 		int ultimaColumnaApilada = primeraColumna;
 		
-		//Recorrer elementos mientras la pila no vacia o no se haya encontrado solucion
 		boolean solucionEncontrada = false;
 		//ultima columna en la que vamos a tener reinas
 		int ultimaColumna = colCaballo != Tablero.N-1 ? Tablero.N-1 : Tablero.N-2;
+		//Recorrer elementos mientras la pila no vacía y no se haya encontrado solución
 		while(!pila.isEmpty() && !solucionEncontrada) {
 			RegistroIF r = pila.pop();
 			if(ultimaColumnaApilada > r.getColumna()) {
@@ -43,7 +46,7 @@ public class VueltaAtras {
 			if(tablero.completable(r)) {
 				trazar("Es completable, añadimos " + r.aTexto() + " a la solución");
 				tablero.colocarReina(r);
-				//La condicion de solución completa será N-1 cuando el caballo no esté en la última columna, en cuyo caso sera k=N-2
+				//La condicion de solución completa será N-1 cuando el caballo no esté en la última columna, en cuyo caso será k=N-2
 				if(k == ultimaColumna) {
 					trazar("Solución encontrada. Se muestra a continuación:");
 					solucionEncontrada = true;
@@ -77,6 +80,7 @@ public class VueltaAtras {
 		return tablero.getCaballo();
 	}
 	
+	//Permite imprimir las trazas de vuelta atrás
 	private void trazar(String mensaje) {
 		if(traza) {
 			System.out.println(mensaje);

@@ -3,7 +3,9 @@ import java.io.IOException;
 
 public class Salida {
 
+	//Guarda el valor del argumento -g
 	private boolean salidaGrafica;
+	//Guarda el valor del argumento [salida]
 	private String salidaFichero;
 	
 	private int[] solucion;
@@ -16,7 +18,7 @@ public class Salida {
 		this.caballo = caballo;
 	}
 	
-	//Método para presentar la solución como texto ordenada. Primero el caballo y luego las reinas, siguiendo el orden de las columnas
+	//Método para presentar la solución como lista ordenada. Primero el caballo y luego las reinas, siguiendo el orden de las columnas
 	private String textoLista() {
 		String solucionTexto = caballo.aTexto();
 		for(int i=0; i<Tablero.N; i++) {
@@ -31,7 +33,7 @@ public class Salida {
 	
 	}
 	
-	//Método para presentar la solucion como tablero.
+	//Método para presentar la solución como tablero.
 	private String textoTablero() {
 		StringBuilder sb = new StringBuilder();
 		sb.append("\n");
@@ -45,7 +47,7 @@ public class Salida {
 					//Si es columna de caballo preguntamos por la fila
 					if(caballo.getFila() == fila) {
 						sb.append(" C |");
-					//Si no es fila de caballo, pero si columna, sabemos que tiene que ir vacía
+					//Si no es fila de caballo, pero sí columna, sabemos que tiene que ir vacía
 					}else {
 						sb.append("   |");
 					}
@@ -68,7 +70,7 @@ public class Salida {
 		return sb.toString();
 	}
 	
-	//Metodo para enviar la solución ya ordenada a consola o a fichero
+	//Método para enviar la solución ya ordenada a consola o a fichero
 	private void enviar(String texto) {
 		// Si llega sin argumento para escribir en fichero, lo mandamos directamente a consola
 		if(salidaFichero == null) {
@@ -83,7 +85,7 @@ public class Salida {
 		}
 	}
 	
-	//Metodo que primero decide si hay, o no, salida gráfica. Y después lo manda a fichero o a consola.
+	//Método que primero decide si hay, o no, salida gráfica. Y después lo manda a fichero o a consola.
 	public void escribir() {
 		if(salidaGrafica) {
 			enviar(textoTablero());
