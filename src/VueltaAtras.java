@@ -20,7 +20,7 @@ public class VueltaAtras {
 		//Pila con las opciones pendientes de explorar
 		Stack<RegistroIF> pila = new Stack<>();
 		
-		//Inicializar pila con todas las filas de la primera columna o segunda cuando el caballo esté en la primera columna
+		//Inicializar pila con todas las filas de la primera columna o segunda cuándo el caballo esté en la primera columna
 		int primeraColumna = colCaballo == 0 ? 1 : 0;
 		for(int fila=1; fila<=Tablero.N; fila++) {
 			pila.push(new Registro(fila, primeraColumna));

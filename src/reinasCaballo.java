@@ -14,6 +14,7 @@ public class reinasCaballo {
 		String ficheroSalida = null;
 		
 		//Empezamos recorriendo los argumentos
+		//Si el argumento no empieza por "-" se trata de un fichero, el primero es el de entrada y el segndo el de salida
 		int c = 1;
 		for(int i=0; i<args.length; i++) {
 			if(args[i].startsWith("-")) {
@@ -28,7 +29,7 @@ public class reinasCaballo {
 						grafica = true;
 						break;
 					default:
-						System.err.println("Argumento desconocido, use -h si necesita conocer la sintaxis del comando");
+						System.err.println("Error: Argumento desconocido, use -h si necesita conocer la sintaxis del comando");
 						return;
 				}
 			}else {
@@ -39,7 +40,7 @@ public class reinasCaballo {
 					ficheroSalida = args[i];
 					c++;
 				}else {
-					System.err.println("Se han recibido más de dos ficheros, use -h si necesita conocer la sintaxis del comando");
+					System.err.println("Error: Se han recibido más de dos ficheros, use -h si necesita conocer la sintaxis del comando");
 					return;
 				}
 			}
@@ -75,13 +76,13 @@ public class reinasCaballo {
 				return;
 			}
 		}
-		//Si posicion termina en null, es que el fichero esta vacío o tenía lineas en blanco
+		//Si posicion termina en null, es que el fichero está vacío o solo tenía líneas en blanco
 		if(posicion == null) {
 			System.err.println("Error: El contenido del fichero no es válido");
 			return;
 		}
 		
-		//Hacer comprobaciones (que solo tenga dos caracteres, de los cuales el primero es numero y el segundo letra). Tambien hay que comprobar que el caballo esté en el borde del tablero
+		//Hacer comprobaciones (que solo tenga dos caracteres, de los cuales el primero es número y el segundo letra). También hay que comprobar que el caballo esté en el borde del tablero
 		if(!Registro.esPosicionValida(posicion.trim())) {
 			System.err.println("Error: El contenido del fichero de entrada no es válido");
 			return;
@@ -97,7 +98,7 @@ public class reinasCaballo {
 		}
 		
 		
-		//Si hasta aqui todo está bien, se puede empezar con la vuelta atrás
+		//Si hasta aquí todo está bien, se puede empezar con la vuelta atrás
 		VueltaAtras reinasC = new VueltaAtras(caballo, traza);
 		if(reinasC.resolverProblema()) {
 			int[] solucion = reinasC.getSolucion();
